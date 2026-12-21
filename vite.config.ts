@@ -6,6 +6,7 @@ import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import { defineConfig } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
 import dtFormat from 'intl-dateformatter'
+import pkg from './package.json' with { type: 'json' }
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -22,7 +23,7 @@ export default defineConfig({
     }),
   ],
   define: { 'process.env': {
-    VUE_APP_VERSION: require('./package.json').version + ", built " + dtFormat(new Date(), "yyyy/mm/dd hh:mmi:ss"), 
+    VUE_APP_VERSION: pkg.version + ", built " + dtFormat(new Date(), "yyyy/mm/dd hh:mmi:ss"), 
   } },
   resolve: {
     alias: {
