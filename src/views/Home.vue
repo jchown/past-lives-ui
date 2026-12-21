@@ -117,10 +117,7 @@
         <span class="text-subtitle-2"> Privacy Policy: </span>
         This app collects no user data and no analytics are kept. Source code is
         available on
-        <a href="https://github.com/jchown/past-lives-ui">Github</a>. 
-        
-        Crash reports may be sent to <a href="https://sentry.io">Sentry</a> for debugging purposes, in the event that you manage to break it.
-        In this case, your data may be collected by Sentry and processed under <a href="https://sentry.io/legal/dpa/">these terms</a>. Just don't break it, OK?
+        <a href="https://github.com/jchown/past-lives-ui">Github</a>.
       </div>
       <div class="pa-4">
         <span class="text-subtitle-2"> Credits: </span>
