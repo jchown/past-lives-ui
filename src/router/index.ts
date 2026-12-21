@@ -19,11 +19,6 @@ const routes = [
         component: () => import('@/views/Timeline.vue'),
       },
       {
-        path: '/test',
-        name: 'Test',
-        component: () => import('@/views/Test.vue'),
-      },
-      {
         path: '/:pathMatch(.*)*', 
         name: 'NotFound',
         component: () => import('@/views/NotFound.vue'),
