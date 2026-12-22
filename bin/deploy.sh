@@ -3,9 +3,8 @@
 set -e
 
 docker="docker run --rm -i -v $(pwd)/:/app/ -w /app"
-yarn="$docker node:18-alpine yarn"
+yarn="$docker node:24-alpine yarn"
 aws="$docker -e AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY amazon/aws-cli"
-jq="$docker stedolan/jq"
 
 echo "Building site"
 
@@ -20,7 +19,7 @@ $aws s3 --region eu-west-2 cp public/ s3://www.datasmelter.com/history/past-live
 echo "Invalidating CDN"
 
 $aws cloudfront create-invalidation --region eu-west-2 --distribution-id E3LWUSSIKV8P0V --paths /history/\* --region eu-west-2 >invalidation.json
-invalidation_id=$(cat invalidation.json | $jq -r '.Invalidation.Id')
+invalidation_id=$(jq -r '.Invalidation.Id' invalidation.json)
 
 echo "Waiting for invalidation $invalidation_id"
 
