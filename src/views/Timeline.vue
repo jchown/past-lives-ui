@@ -80,7 +80,7 @@
   </v-container>
 </template>
 
-<script lang="js">
+<script>
 
 import shared from "../shared"
 
